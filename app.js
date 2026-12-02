@@ -95,6 +95,28 @@ class SenseEnergyMonitorApp extends Homey.App {
     return entry.client;
   }
 
+  // Replace a silent realtime socket. Both devices for a monitor run their own
+  // watchdog over the one shared client, so concurrent requests share a single
+  // stop/start.
+  restartRealtime(monitorId) {
+    const key = String(monitorId);
+    const entry = this.senseClients.get(key);
+    if (!entry) return Promise.resolve();
+
+    if (!entry.restarting) {
+      entry.restarting = (async () => {
+        try {
+          await entry.client.stopRealtimeUpdates();
+          await entry.client.startRealtimeUpdates(monitorId);
+        } finally {
+          entry.restarting = null;
+        }
+      })();
+    }
+
+    return entry.restarting;
+  }
+
   releaseSenseClient(monitorId) {
     const key = String(monitorId);
     const entry = this.senseClients.get(key);

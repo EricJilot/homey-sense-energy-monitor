@@ -158,6 +158,29 @@ authenticated pairing sessions are reused across driver types for up to 30
 minutes of inactivity. See `TODO.md` for the Homey and hardware checks still
 needed.
 
+**Silent realtime stall. Fixed in code, 2026-12-02; needs a hardware check.**
+Homey Insights showed live power frozen at 1,002 W from about 01:00 on
+2026-11-28 to 09:00 on 2026-11-30 (Phoenix time), while trend-based energy
+totals kept updating. The websocket went quiet without closing, so neither the
+SDK's reconnect nor `reconnectFailed` ran. A per-device watchdog now restarts
+the shared stream after 2 minutes without a frame (once per window, through
+`app.restartRealtime()` so siblings share one restart) and marks the device
+unavailable after 10 minutes. A successful trend refresh no longer marks a
+silent device available. Still to confirm on Homey: a stall is logged and
+recovered without an app restart.
+
+**Inflated energy meters. Fixed in code, 2026-12-02; needs a hardware check.**
+Insights showed `meter_power.imported` rising about 320 kWh a day against
+about 27 kWh of actual grid import, each hour adding roughly the day's running
+total again. Releases up to 1.0.6 rolled the daily base over whenever Sense
+revised today's total downward; the 2026-10-08 change compared raw
+`trends.start` timestamps, which still rolls over if Sense shifts the window
+start within a day. Rollover now compares the monitor's local calendar date,
+and today's value is a high-water mark. Totals already stored on devices stay
+inflated: correcting them needs a one-off adjustment of `base_*` or accepting
+the offset. Still to confirm on Homey: a full day adds roughly the Sense app's
+daily import, export, consumption and production.
+
 **Throttling measure_power. Reinstated, 2026-09-09.** First tried and reverted
 in favour of full-fidelity data. The 2026-09-09 timeline settled it the other
 way: live power written about once a second made Homey disable a test Flow
