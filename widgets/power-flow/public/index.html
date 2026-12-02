@@ -77,8 +77,9 @@
         opacity: 0.6;
       }
 
-      /* Ring around the home icon: the arc length is the share of consumption
-         currently covered by solar. Butt caps so a 0% arc draws nothing. */
+      /* Gauge around the home icon: a 270-degree arc open at the bottom, its
+         fill the share of consumption currently covered by solar. Butt caps
+         so a 0% fill draws nothing and the ends of track and fill line up. */
       .ring-track {
         fill: none;
         stroke: currentColor;
@@ -144,10 +145,14 @@
     <p id="message" class="homey-text-small" hidden>No Sense devices yet.</p>
 
     <svg id="diagram" viewBox="0 0 300 178" role="img" aria-label="Power flow">
-      <!-- home, top point of the triangle, ringed by the solar share -->
-      <circle class="ring-track" id="solar-ring-track" cx="150" cy="34" r="22" hidden />
-      <circle class="ring-fill" id="solar-ring" cx="150" cy="34" r="22"
-              transform="rotate(-90 150 34)" hidden />
+      <!-- home, top point of the triangle, with a 270-degree gauge for the
+           solar share: open at the bottom like a car gauge, filling clockwise
+           from the lower left (135 deg) over the top to the lower right
+           (45 deg). pathLength="100" lets the fill be set in percent. -->
+      <path class="ring-track" id="solar-ring-track" hidden pathLength="100"
+            d="M 134.444 49.556 A 22 22 0 1 1 165.556 49.556" />
+      <path class="ring-fill" id="solar-ring" hidden pathLength="100"
+            d="M 134.444 49.556 A 22 22 0 1 1 165.556 49.556" />
       <g id="home-node" class="node accent">
         <g class="icon filled" transform="translate(150 34) scale(0.72)">
           <path d="M 0 -15 L 15.5 -4.5 L 15.5 13 L 4.5 13 L 4.5 2.5 L -4.5 2.5 L -4.5 13 L -15.5 13 L -15.5 -4.5 Z" />
@@ -286,7 +291,6 @@
             : null;
 
         const ring = document.getElementById('solar-ring');
-        const circumference = 2 * Math.PI * 22;
 
         document.getElementById('solar-ring-track').toggleAttribute('hidden', share === null);
         ring.toggleAttribute('hidden', share === null);
@@ -295,7 +299,8 @@
         shareText.toggleAttribute('hidden', share === null);
 
         if (share !== null) {
-          ring.setAttribute('stroke-dasharray', `${share * circumference} ${circumference}`);
+          // The arc's pathLength is 100, so the dash length is the percentage.
+          ring.setAttribute('stroke-dasharray', `${share * 100} 100`);
           shareText.textContent = `${Math.round(share * 100)}% solar`;
         }
       }
