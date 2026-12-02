@@ -167,6 +167,25 @@
       "hint": {
         "en": "How long a change must persist before a Flow triggers. Prevents passing clouds from switching devices on and off repeatedly."
       }
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Timeline"
+      },
+      "children": [
+        {
+          "id": "timelineProducing",
+          "type": "checkbox",
+          "label": {
+            "en": "Solar production"
+          },
+          "value": false,
+          "hint": {
+            "en": "Add a Timeline entry when the panels start or stop producing. Sense sign-in problems and recovery always appear in the Timeline, because they need your attention."
+          }
+        }
+      ]
     }
   ]
 }

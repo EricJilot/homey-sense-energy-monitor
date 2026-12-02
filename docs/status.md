@@ -158,6 +158,14 @@ authenticated pairing sessions are reused across driver types for up to 30
 minutes of inactivity. See `TODO.md` for the Homey and hardware checks still
 needed.
 
+**Configurable Timeline entries. Implemented, 2026-12-02; needs a hardware
+check.** Exporting, self-sufficiency and production entries are each behind a
+per-device checkbox in a "Timeline" settings group, off by default. No other
+user had the entries yet, so existing devices also start with them off. Repair
+and recovery entries have no setting and are always written. Still to confirm
+on Homey: the group shows in device settings, and ticking a box makes the next
+transition appear.
+
 **Throttling measure_power. Reinstated, 2026-09-09.** First tried and reverted
 in favour of full-fidelity data. The 2026-09-09 timeline settled it the other
 way: live power written about once a second made Homey disable a test Flow
