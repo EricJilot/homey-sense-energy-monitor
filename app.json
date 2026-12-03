@@ -869,6 +869,36 @@
           "hint": {
             "en": "How long a change must persist before a Flow triggers. Prevents passing clouds from switching devices on and off repeatedly."
           }
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Timeline"
+          },
+          "children": [
+            {
+              "id": "timelineExporting",
+              "type": "checkbox",
+              "label": {
+                "en": "Exporting to the grid"
+              },
+              "value": false,
+              "hint": {
+                "en": "Add a Timeline entry when this monitor starts or stops exporting to the grid. Sense sign-in problems and recovery always appear in the Timeline, because they need your attention."
+              }
+            },
+            {
+              "id": "timelineSelfSufficient",
+              "type": "checkbox",
+              "label": {
+                "en": "Self-sufficiency"
+              },
+              "value": false,
+              "hint": {
+                "en": "Add a Timeline entry when solar starts or stops covering the home's demand. Sense sign-in problems and recovery always appear in the Timeline, because they need your attention."
+              }
+            }
+          ]
         }
       ],
       "id": "sense_monitor"
@@ -1042,6 +1072,25 @@
           "hint": {
             "en": "How long a change must persist before a Flow triggers. Prevents passing clouds from switching devices on and off repeatedly."
           }
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Timeline"
+          },
+          "children": [
+            {
+              "id": "timelineProducing",
+              "type": "checkbox",
+              "label": {
+                "en": "Solar production"
+              },
+              "value": false,
+              "hint": {
+                "en": "Add a Timeline entry when the panels start or stop producing. Sense sign-in problems and recovery always appear in the Timeline, because they need your attention."
+              }
+            }
+          ]
         }
       ],
       "id": "sense_solar"
