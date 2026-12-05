@@ -19,5 +19,8 @@
   },
   "1.0.6": {
     "en": "Improved connection reliability for Sense Monitor and Sense Solar devices. Both devices now share the Sense login session, preventing authentication conflicts. Added a repair option for expired sessions that reconnects devices without removing them or resetting saved energy totals."
+  },
+  "1.0.7": {
+    "en": "Fixes live power freezing until restart: the app now detects a stalled Sense connection and reconnects automatically. Fixes the Imported/Exported energy meters growing far too fast; totals recorded before this update aren't corrected. Timeline notifications are now optional per device and off by default (Settings → Timeline). Redesigned power-flow widget now shows solar share as a proper gauge."
   }
 }
