@@ -6,13 +6,11 @@ been run, regardless of how likely it is to work.
 
 ## Where things stand (2026-12-08)
 
-- **Live:** 1.0.4. **Test:** 1.0.6. **Next:** 1.0.7.
-- 1.0.7 was uploaded on 2026-12-05 as Build 8 (clean). Next step: release
-  Build 8 to Test in the Developer Tools and post the update in the forum
-  thread. Do not release Build 7: it included local notes.
-- Target for Live is around 2026-12-19, after two weeks on Test with no
-  problems. On Test, watch for: plausible daily Imported/Exported, both devices
-  staying available, no crash reports, and working Timeline checkboxes.
+- **Live:** 1.0.4. **Test:** 1.0.7 (Build 8).
+- Build 8 (1.0.7) is released to Test. Release to Live is planned for
+  2026-12-09. Do not release Build 7: it included local notes.
+- Before releasing to Live, check: plausible daily Imported/Exported, both
+  devices staying available, no crash reports, and working Timeline checkboxes.
 - After 1.0.7 is Live: add French (`fr`) for Canadian users, covering app
   strings, Flow cards, settings, the widget and the store text.
 
