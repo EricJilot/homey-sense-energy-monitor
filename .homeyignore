@@ -1,5 +1,7 @@
 captures/
 scripts/capture-sense.js
+scripts/list-devices.js
+scripts/sense-session.js
 test/
 HANDOFF.md
 widget_screen_capture.png

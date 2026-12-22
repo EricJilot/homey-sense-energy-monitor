@@ -5,15 +5,14 @@
 
 const fs = require('fs');
 const path = require('path');
-const readline = require('readline');
 const { SenseApiClient } = require('sense-js-sdk');
+const { keepSession, loadSession, signIn } = require('./sense-session');
 
 const args = parseArgs(process.argv.slice(2));
 const hours = Number(args.hours ?? 24);
 const trendsMinutes = Number(args['trends-minutes'] ?? 5);
 
 const outDir = path.join(__dirname, '..', 'captures');
-const sessionFile = path.join(outDir, '.session.json');
 fs.mkdirSync(outDir, { recursive: true });
 
 const startedAt = new Date();
@@ -37,9 +36,7 @@ const logger = {
 async function main() {
   const client = new SenseApiClient(loadSession(), { logger });
 
-  client.emitter.on('sessionChanged', (session) => {
-    if (session) fs.writeFileSync(sessionFile, JSON.stringify(session), { mode: 0o600 });
-  });
+  keepSession(client);
 
   if (!client.session) await signIn(client);
 
@@ -88,39 +85,6 @@ async function main() {
 
   const endTimer = setTimeout(() => stop('duration elapsed'), hours * 60 * 60 * 1000);
   process.once('SIGINT', () => stop('interrupted'));
-}
-
-async function signIn(client) {
-  const email = process.env.SENSE_EMAIL || await ask('Sense email: ');
-  const password = process.env.SENSE_PASSWORD || await ask('Sense password: ', true);
-  const mfaToken = await client.login(email.trim(), password);
-
-  if (mfaToken) {
-    const code = await ask('Two-factor code: ');
-    await client.completeMfaLogin(mfaToken, code.trim(), new Date());
-  }
-}
-
-function loadSession() {
-  try {
-    return JSON.parse(fs.readFileSync(sessionFile, 'utf8'));
-  } catch {
-    return undefined;
-  }
-}
-
-function ask(question, hidden = false) {
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true });
-  if (hidden) {
-    rl._writeToOutput = (text) => {
-      if (text.startsWith(question)) rl.output.write(question);
-    };
-  }
-  return new Promise((resolve) => rl.question(question, (answer) => {
-    rl.close();
-    if (hidden) process.stdout.write('\n');
-    resolve(answer);
-  }));
 }
 
 // Local time with offset, to line up with the Homey timeline.
